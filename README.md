@@ -179,7 +179,7 @@ repository, together with the PNG and ICO application icons generated locally fr
 geometry and Ajani's own product screenshots. No stock photography and no remote font asset is
 used.
 
-- **No photography or stock imagery.** The only raster images the site renders are four
+- **No photography or stock imagery.** The only raster images the site renders are six
   screenshots of Ajani Mobile, Ajani's own application, in `src/assets/ajani-mobile/`.
 - **The home page stays image-free.** It contains no `<img>` element at all, and two tests
   enforce that. Its Ajani Mobile teaser is a phone drawn in markup and CSS from the brand
