@@ -12,6 +12,8 @@ import { useDocumentTitle } from '../../lib/useDocumentTitle';
 import todayLight from '../../assets/ajani-mobile/ajani-mobile-today-light.png';
 import visitsDark from '../../assets/ajani-mobile/ajani-mobile-visits-dark.png';
 import visitDetailLight from '../../assets/ajani-mobile/ajani-mobile-visit-detail-light.png';
+import assistantLight from '../../assets/ajani-mobile/ajani-mobile-ajani-assistant-light.png';
+import visitCancelDark from '../../assets/ajani-mobile/ajani-mobile-visit-cancel-dark.png';
 import moreDark from '../../assets/ajani-mobile/ajani-mobile-more-dark.png';
 import './AjaniMobile.css';
 
@@ -19,7 +21,7 @@ import './AjaniMobile.css';
  * The Ajani Mobile case study.
  *
  * Loaded lazily at the route boundary (see App.jsx), which is what keeps these
- * four screenshots out of the homepage's request graph entirely: they are
+ * six screenshots out of the homepage's request graph entirely: they are
  * imported here, so Vite emits them as assets of this chunk and nothing asks
  * for them until someone opens this route.
  *
@@ -49,7 +51,7 @@ const SCREENS = [
     caption: 'Visits — searchable and filterable schedule with operational statuses',
     alt:
       'Dark appearance. A search field sits above filter chips for All, Planned, In progress '
-      + 'and Completed, with seven visits listed below. Each row shows a time span, a name, a '
+      + 'and Completed, above the visit list. Each row shows a time span, a name, a '
       + 'visit type and a status badge that pairs an icon with its wording.',
   },
   {
@@ -57,18 +59,34 @@ const SCREENS = [
     src: visitDetailLight,
     caption: 'Visit detail — task completion and operational notes',
     alt:
-      'Light appearance. A tasks card reads one of three done, with the finished task ticked '
-      + 'and struck through and two still open. An operational notes card follows, above a '
+      'Light appearance. A tasks card reads two of three done, with the finished tasks ticked '
+      + 'and struck through and one still open. An operational notes card follows, above a '
       + 'full-width Complete visit button.',
+  },
+  {
+    id: 'assistant',
+    src: assistantLight,
+    caption: 'Ajani Assistant — questions about the round, answered with built-in guidance',
+    alt:
+      'Light appearance. A conversation shows a question about medication support and a reply '
+      + 'listing two recorded medication prompts and their checklist states. Suggested questions '
+      + 'and a message field sit below.',
+  },
+  {
+    id: 'visit-cancel',
+    src: visitCancelDark,
+    caption: 'Cancel visit — reason selection and an operational note',
+    alt:
+      'Dark appearance. Client unavailable is selected from five reasons. A short note appears '
+      + 'above its remaining-character count and an enabled Cancel visit button.',
   },
   {
     id: 'more',
     src: moreDark,
-    caption: 'More — practitioner profile, working preferences and dark appearance',
+    caption: 'More — preferences, Assistant access and application identity',
     alt:
-      'Dark appearance. A profile card names the practitioner, their team and staff reference. '
-      + 'A preferences card below carries labelled switches, one on and one off, each with a '
-      + 'sentence explaining what it changes.',
+      'Dark appearance. Team and round details sit above two labelled switches, an Open assistant '
+      + 'button and a card showing the Ajani Mobile name and symbol.',
   },
 ];
 
@@ -225,11 +243,11 @@ function AjaniMobile() {
             Product screens
           </Reveal>
           <Reveal as="h2" id="ajani-mobile-screens-heading" className="section-heading" variant="headline" order={1}>
-            Four screens from the application
+            Six screens from the application
           </Reveal>
           <Reveal as="p" className="section-intro" variant="up" order={2}>
             Captured from Ajani Mobile running on iPhone, in both the light and dark
-            appearances the application ships.
+            appearances the application ships. All records shown are fictional demonstration data.
           </Reveal>
 
           <ul className="screen-gallery">

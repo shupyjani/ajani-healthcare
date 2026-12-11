@@ -19,7 +19,9 @@ const SCREEN_CAPTIONS = [
   'Today — shift overview, progress and active visit',
   'Visits — searchable and filterable schedule with operational statuses',
   'Visit detail — task completion and operational notes',
-  'More — practitioner profile, working preferences and dark appearance',
+  'Ajani Assistant — questions about the round, answered with built-in guidance',
+  'Cancel visit — reason selection and an operational note',
+  'More — preferences, Assistant access and application identity',
 ];
 
 async function renderCaseStudy() {
@@ -79,20 +81,23 @@ describe('the case-study route', () => {
 });
 
 describe('the case-study screens', () => {
-  it('shows the four approved screenshots', async () => {
+  it('shows the six approved native screenshots in order', async () => {
     const { container } = await renderCaseStudy();
 
-    const images = container.querySelectorAll('img');
-    expect(images).toHaveLength(4);
+    expect(screen.getByRole('heading', { name: 'Six screens from the application' })).toBeInTheDocument();
+    const images = container.querySelectorAll('#product-screens img');
+    expect(images).toHaveLength(6);
 
-    const sources = [...images].map((image) => image.getAttribute('src'));
-    for (const name of [
+    const names = [
       'ajani-mobile-today-light',
       'ajani-mobile-visits-dark',
       'ajani-mobile-visit-detail-light',
+      'ajani-mobile-ajani-assistant-light',
+      'ajani-mobile-visit-cancel-dark',
       'ajani-mobile-more-dark',
-    ]) {
-      expect(sources.some((src) => src && src.includes(name))).toBe(true);
+    ];
+    for (const [index, image] of images.entries()) {
+      expect(image.getAttribute('src')).toContain(names[index]);
     }
   });
 
@@ -100,7 +105,7 @@ describe('the case-study screens', () => {
     const { container } = await renderCaseStudy();
 
     const figures = container.querySelectorAll('.screen-figure');
-    expect(figures).toHaveLength(4);
+    expect(figures).toHaveLength(6);
 
     for (const [index, figure] of figures.entries()) {
       expect(figure.tagName).toBe('FIGURE');

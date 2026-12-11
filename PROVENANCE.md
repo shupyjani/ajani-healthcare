@@ -34,12 +34,14 @@ The following were implemented directly for this clean repository rather than ca
 
 ## Product screenshots
 
-`src/assets/ajani-mobile/` holds four screenshots of **Ajani Mobile**, the native SwiftUI iPhone
+`src/assets/ajani-mobile/` holds six screenshots of **Ajani Mobile**, the native SwiftUI iPhone
 application for Ajani Field Operations:
 
 - `ajani-mobile-today-light.png`
 - `ajani-mobile-visits-dark.png`
 - `ajani-mobile-visit-detail-light.png`
+- `ajani-mobile-ajani-assistant-light.png`
+- `ajani-mobile-visit-cancel-dark.png`
 - `ajani-mobile-more-dark.png`
 
 These are original captures of Ajani's own application, taken from it running on iPhone. They

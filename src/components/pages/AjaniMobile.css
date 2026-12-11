@@ -60,6 +60,12 @@
   align-items: center;
 }
 
+/* Native captures already include their own system chrome. */
+.screen-phone .phone-frame-island,
+.screen-phone .phone-frame-indicator {
+  display: none;
+}
+
 .screen-caption {
   margin-top: var(--space-3);
   max-width: 34ch;
